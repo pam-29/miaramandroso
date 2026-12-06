@@ -1,6 +1,6 @@
 import '../../css/projectCard.css'
 
-type Projet ={
+export type Projet ={
     id: number,
     name: string;
     area: number,
