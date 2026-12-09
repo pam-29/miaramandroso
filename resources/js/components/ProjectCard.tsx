@@ -31,20 +31,62 @@ function fundingPercentage(money_collected: number, funding_goal: number): numbe
     return Math.min(percentage, 100);
 }
 
+function formatAmount(amount:number): string{
+    if (amount >= 1000000){
+        const amountDivided= amount/1000000;
+        return Number(amountDivided.toFixed(1))+ "M"
+    }else if (amount >= 1000){
+        const amountDivided= amount/1000;
+        return Number(amountDivided.toFixed(1))+ "K"
+    }else{
+        return amount.toFixed(0)
+    }
+}
+
+function formatDate(date:string):string{
+    return new Date(date).toLocaleDateString('fr-FR', {month: 'long', year: 'numeric'})
+}
+
 export default function ProjectCard({projet}: Readonly<{projet: Projet}>) {
     const daysLeft = daysRemaining(projet.funding_deadline);
     const percentage = fundingPercentage(projet.money_collected, projet.funding_goal);
 
     return (
         <div>
-            <h1>{projet.name}</h1>
+            <div className='project-card'>
+                <div className='card'>
+                    <p className='card-title'>Surface</p>
+                    <p>{projet.area}ha</p>
+                    <p className='card-text'>3 parcelles GPS</p>
+                </div>
+                
+                <div className='card'>
+                    <p className='card-title'>Financement</p>
+                    <p>{percentage} %</p>
+                    <p className='card-text'>{formatAmount(projet.money_collected)} Ar collectés &bull; objectif {formatAmount(projet.funding_goal)} Ar</p>
+                </div>
 
-            {daysLeft <= 0 ? <p>La date limite est passée mais vous pouvez toujours contribuer</p> : <p>{daysLeft} jours</p>}
+                {/* Meteo */}
 
-            <p>{percentage} %</p>
-            <div className='outerBoxPercentage'>
-                <div style={{width: `${percentage}%`}} className='innerBoxPercentage'></div>
+                <div className='card'>
+                    <p className='card-title'>Date de récolte</p>
+                    {daysLeft <= 0 ? <p>La date limite est passée mais vous pouvez toujours contribuer</p> : <p>{daysLeft} jours</p>}
+                    <p className='card-text'>{formatDate(projet.funding_deadline)}</p>
+                </div>
             </div>
+            
+            <div className='percentage-section'>
+                <div>
+                    <p className='card-title'>Taux de financement de la campagne</p>
+                    <p style={{color:"#FFA35C"}}>{percentage} %</p>
+                </div>
+
+                <div className='outerBoxPercentage'>
+                    <div style={{width: `${percentage}%`}} className='innerBoxPercentage'></div>
+                </div>
+                <p className='card-text'>{projet.money_collected} Ar collectés &bull; objectif {projet.funding_goal} Ar</p>
+            </div>
+            
 
         </div>
     );

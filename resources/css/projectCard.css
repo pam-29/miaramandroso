@@ -1,6 +1,6 @@
 .outerBoxPercentage{
     height: 20px;
-    background-color: #B3B3B3;
+    background-color: rgba(255, 255, 255, 0.15);
     max-width: 400px;
     border-radius: 10px;
     overflow: hidden;
@@ -8,5 +8,53 @@
 
 .innerBoxPercentage{
     height: 20px;
-    background-color: #79DC56;
+    background: linear-gradient(90deg,rgba(121, 220, 86, 1) 11%, rgba(200, 119, 58, 1) 91%);
+}
+
+.project-card{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.project-card .card{
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-right: 1px solid rgba(255, 255, 255, 0.25);
+    background:rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(2px) ;
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.089);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.card-title,
+.card-text{
+    font-size: 14px;
+    color: #B3B3B3;
+}
+
+.card-title{
+    padding-bottom: 10px;
+}
+
+.card-text{
+    padding-top: 5px;
+}
+
+.card > p:nth-of-type(2){
+    font-family: "fraunces", sans-serif;
+    font-weight: 700;
+}
+
+.percentage-section{
+    width: 400px;
+    padding-top: 15px;
+}
+
+.percentage-section > div:first-child{
+    display: flex;
+    justify-content: space-between;
 }
