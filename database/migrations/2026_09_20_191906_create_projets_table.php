@@ -17,9 +17,9 @@ return new class extends Migration
             $table->integer('area');
             $table->integer('money_collected');
             $table->integer('funding_goal');
-            $table->integer('purchase_price_per_kilo');  
-            $table->integer('harvest_price_per_kilo');   
-            $table->date('funding_deadline');   
+            $table->integer('purchase_price_per_kilo');
+            $table->integer('harvest_price_per_kilo');
+            $table->date('funding_deadline');
             $table->timestamps();
         });
     }
