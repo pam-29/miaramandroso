@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Inertia\Inertia;
 use App\Models\Projet;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class ProjetController extends Controller
 {
-    public function show(){
-        $projet =  Projet::first();
+    public function show(): Response
+    {
+        $projet = Projet::first();
+
         return Inertia::render('home', ['projet' => $projet]);
     }
 }
