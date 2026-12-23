@@ -4,10 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Projet;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class ProjetController extends Controller
 {
-    public function show()
+    public function show(): Response
     {
         $projet = Projet::first();
 
