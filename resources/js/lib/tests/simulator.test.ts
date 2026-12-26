@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { paidToday, valueAtHarvest, netGain } from '../simulator';
+import {
+    paidToday,
+    valueAtHarvest,
+    netGain,
+    guaranteedContract,
+} from '../simulator';
 
 describe('paidToday', () => {
     it('multiplies the weight by the price per kilo', () => {
@@ -14,7 +19,13 @@ describe('valueAtHarvest', () => {
 });
 
 describe('netGain', () => {
-    it('calculate the difference between the amount paid today and the value at Harvest', () => {
+    it('calculates the difference between the amount paid today and the value at harvest', () => {
         expect(netGain(850000, 600000)).toBe(250000);
+    });
+});
+
+describe('guaranteedContract', () => {
+    it('divides the net gain by the amount paid today multiply by 100', () => {
+        expect(guaranteedContract(250000, 600000)).toBe(41.66);
     });
 });
